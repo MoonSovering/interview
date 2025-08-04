@@ -1,5 +1,6 @@
 package com.interview.TaskManager.Model;
 
+import com.interview.TaskManager.Enum.UserType;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,6 +26,7 @@ public class User {
     private String password;
     @Column
     private LocalDate registerDate = LocalDate.now();
+    private UserType userType = UserType.CLIENT;
     @OneToMany(mappedBy = "users", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Task> tasks;
 
