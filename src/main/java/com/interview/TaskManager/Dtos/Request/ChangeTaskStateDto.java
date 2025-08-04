@@ -3,9 +3,17 @@ package com.interview.TaskManager.Dtos.Request;
 import com.interview.TaskManager.Enum.State;
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class ChangeTaskStateDto {
 
     @Size(min = 3, max = 100, message = "El título debe tener entre 3 y 100 caracteres")

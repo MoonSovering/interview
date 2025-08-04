@@ -7,6 +7,6 @@ import com.interview.TaskManager.Dtos.Response.TaskResponseDto;
 
 public interface ITaskService {
 
-    TaskResponseDto createTask(CreateUserDto body);
-    TaskResponseDto changeState(ChangeTaskStateDto body);
+    TaskResponseDto createTask(CreateTaskDto body, String token);
+    TaskResponseDto changeState(ChangeTaskStateDto body, String token);
 }
