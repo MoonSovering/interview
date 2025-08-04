@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.List;
+
 @Entity
 @Table(name = "users")
 @NoArgsConstructor
@@ -23,6 +25,8 @@ public class User {
     private String password;
     @Column
     private LocalDate registerDate = LocalDate.now();
+    @OneToMany(mappedBy = "users", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Task> tasks;
 
     public User(Long userId, String username, String email, String password) {
         this.userId = userId;

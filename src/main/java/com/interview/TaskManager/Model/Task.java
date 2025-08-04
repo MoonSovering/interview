@@ -30,13 +30,24 @@ public class Task {
 
     private LocalDateTime CreationDate = LocalDateTime.now();
 
-    public Task(long id, String title, String description, LocalDate limitDate,  State state) {
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    public Task(long id, String title, String description, LocalDate limitDate, State state, User user) {
+        this.id = id;
+        this.title = title;
+        this.description = description;
+        this.limitDate = limitDate;
+        this.state = state;
+        this.user = user;
+    }
+
+    public Task(long id, String title, String description, LocalDate limitDate, State state) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.limitDate = limitDate;
         this.state = state;
     }
-
-
 }
