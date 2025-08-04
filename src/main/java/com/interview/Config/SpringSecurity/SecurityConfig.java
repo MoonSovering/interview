@@ -28,7 +28,7 @@ public class SecurityConfig {
                         csrf.disable())
                 .authorizeHttpRequests( authRequest ->
                         authRequest
-                                .requestMatchers("v1/auth/**").permitAll()
+                                .requestMatchers("v1/users/**").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .sessionManagement(sessionManager ->
