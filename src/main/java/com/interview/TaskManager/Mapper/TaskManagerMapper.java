@@ -1,6 +1,5 @@
 package com.interview.TaskManager.Mapper;
 
-import com.interview.TaskManager.Dtos.Request.ChangeTaskStateDto;
 import com.interview.TaskManager.Dtos.Request.CreateTaskDto;
 import com.interview.TaskManager.Dtos.Request.CreateUserDto;
 import com.interview.TaskManager.Dtos.Response.TaskResponseDto;
@@ -12,7 +11,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class TaskManagerMapper {
 
-    public UserResponseDto toResponseDto(User user, String token) {
+    public UserResponseDto userToResponseDto(User user, String token) {
         if (user == null) {
             return null;
         }
@@ -26,7 +25,7 @@ public class TaskManagerMapper {
     }
 
 
-    public User toEntity(CreateUserDto userDto) {
+    public User taskToEntity(CreateUserDto userDto) {
         if (userDto == null) {
             return null;
         }
@@ -39,7 +38,7 @@ public class TaskManagerMapper {
         return user;
     }
 
-    public Task toEntity(CreateTaskDto createTaskDto, User user) {
+    public Task taskToEntity(CreateTaskDto createTaskDto, User user) {
         if (createTaskDto == null) {
             return null;
         }
@@ -48,13 +47,13 @@ public class TaskManagerMapper {
         task.setTitle(createTaskDto.getTitle());
         task.setDescription(createTaskDto.getDescription());
         task.setLimitDate(createTaskDto.getLimitDate());
-        task.setState(createTaskDto.getState());
+        task.setState(createTaskDto.getTaskState());
         task.setUser(user);
 
         return task;
     }
 
-    public TaskResponseDto toDto(Task task) {
+    public TaskResponseDto taskToResponseDto(Task task) {
         if (task == null) {
             return null;
         }
@@ -68,19 +67,5 @@ public class TaskManagerMapper {
         );
     }
 
-    public Task toEntity(ChangeTaskStateDto changeTaskStateDto, User user) {
-        if (changeTaskStateDto == null) {
-            return null;
-        }
-
-        Task task = new Task();
-        task.setTitle(changeTaskStateDto.getTitle());
-        task.setDescription(changeTaskStateDto.getDescription());
-        task.setLimitDate(changeTaskStateDto.getLimitDate());
-        task.setState(changeTaskStateDto.getState());
-        task.setUser(user);
-
-        return task;
-    }
 
 }

@@ -29,6 +29,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests( authRequest ->
                         authRequest
                                 .requestMatchers("v1/users/**").permitAll()
+                                .requestMatchers("v1/docs/**").permitAll()
                                 .anyRequest().authenticated()
                 )
                 .sessionManagement(sessionManager ->

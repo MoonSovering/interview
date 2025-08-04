@@ -1,6 +1,6 @@
 package com.interview.TaskManager.Dtos.Request;
 
-import com.interview.TaskManager.Enum.State;
+import com.interview.TaskManager.Enum.TaskState;
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -28,7 +28,7 @@ public class ChangeTaskStateDto {
     @Future(message = "La fecha límite debe ser futura")
     private LocalDate limitDate;
 
-    private State state;
+    private TaskState taskState;
 
 
     private Long userId;

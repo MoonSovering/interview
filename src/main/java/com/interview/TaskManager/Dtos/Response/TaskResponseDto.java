@@ -1,6 +1,6 @@
 package com.interview.TaskManager.Dtos.Response;
 
-import com.interview.TaskManager.Enum.State;
+import com.interview.TaskManager.Enum.TaskState;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,6 +21,6 @@ public class TaskResponseDto {
 
     private LocalDate limitDate;
 
-    private State state;
+    private TaskState taskState;
 
 }

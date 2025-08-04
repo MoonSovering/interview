@@ -1,6 +1,6 @@
 package com.interview.TaskManager.Enum;
 
-public enum State {
+public enum TaskState {
     ONGOING,
     PENDING,
     COMPLETED,

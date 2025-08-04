@@ -1,6 +1,6 @@
 package com.interview.TaskManager.Dtos.Request;
 
-import com.interview.TaskManager.Enum.State;
+import com.interview.TaskManager.Enum.TaskState;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -25,16 +25,16 @@ public class CreateTaskDto {
     @Future(message = "La fecha límite debe ser futura")
     private LocalDate limitDate;
 
-    private State state;
+    private TaskState taskState;
 
 
     private Long userId;
 
 
-    public CreateTaskDto(String title, String description, LocalDate limitDate, State state) {
+    public CreateTaskDto(String title, String description, LocalDate limitDate, TaskState taskState) {
         this.title = title;
         this.description = description;
         this.limitDate = limitDate;
-        this.state = state;
+        this.taskState = taskState;
     }
 }

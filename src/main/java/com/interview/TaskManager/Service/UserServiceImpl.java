@@ -1,6 +1,5 @@
 package com.interview.TaskManager.Service;
 
-import com.interview.TaskManager.Dtos.Request.CreateTaskDto;
 import com.interview.TaskManager.Dtos.Request.CreateUserDto;
 import com.interview.TaskManager.Dtos.Request.LoginUserDto;
 import com.interview.TaskManager.Dtos.Response.LoginResponseDto;
@@ -30,10 +29,10 @@ public class UserServiceImpl implements IUserService {
     public UserResponseDto createUser(CreateUserDto body) {
         try {
             body.setPassword(passwordEncoder.encode(body.getPassword()));
-            User user = mapper.toEntity(body);
+            User user = mapper.taskToEntity(body);
             User newUser = repository.saveAndFlush(user);
             String token = jwt.generateToken(newUser);
-            UserResponseDto createdUser = mapper.toResponseDto(newUser, token);
+            UserResponseDto createdUser = mapper.userToResponseDto(newUser, token);
             return createdUser;
         }catch (BusinessException e){
             throw new BusinessException("Error al intentar crear el usuario: "+e.getErrorMessage());
