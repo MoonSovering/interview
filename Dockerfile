@@ -10,7 +10,7 @@ RUN chmod +x gradlew
 RUN ./gradlew build --no-daemon
 
 FROM eclipse-temurin:21-jre
-EXPOSE 3600
+EXPOSE 4600
 
 COPY --from=build /app/build/libs/interview-0.0.1-SNAPSHOT.jar /app/interview-0.0.1-SNAPSHOT.jar
 
